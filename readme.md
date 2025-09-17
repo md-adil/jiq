@@ -1,18 +1,77 @@
-# Introduction
-### Javascript Inline Query (jiq) a command line tool.
-Use existing javascript knowledge to query or modify almost any type data, files and directory.
+# jiq - JavaScript Inline Query
 
-# Installation
+A command-line tool that allows you to use JavaScript expressions to query and transform data from various sources.
 
-    npm -g install jiq
+Built in Go with a JavaScript runtime for maximum performance and portability.
 
-or
+## Installation
 
-    yarn global add jiq
+### From Source
 
-# Usage
+```bash
+git clone https://github.com/md-adil/jiq.git
+cd jiq
+make build
+```
 
-    jiq <file/path/url> <your javascript where $ holds data>
+### Binary Releases
+
+Download pre-built binaries from the [releases page](https://github.com/md-adil/jiq/releases).
+
+## Usage
+
+```bash
+jiq [filename] [query]
+
+# Examples
+jiq data.json '$'                              # Output entire file
+jiq data.json '$.map(x => x.name)'            # Extract names using JavaScript
+jiq data.json '$.filter(x => x.age > 25)'     # Filter using JavaScript
+jiq data.json '$[0].address.city'             # Access nested properties
+
+# Pipe data
+cat data.json | jiq '$.length'                # Get array length
+curl -s api.com/data | jiq '$.results'        # Query API results
+
+# Different output formats
+jiq data.json '$' --print table               # Table format
+jiq data.json '$' --save output.yaml          # Save as YAML
+```
+
+## Architecture
+
+### Directory Structure
+
+```
+jiq/
+├── go/                          # Go source code
+│   ├── cmd/
+│   │   └── jiq/                 # Main application entry point
+│   ├── internal/                # Internal packages (not exported)
+│   │   ├── evaluator/           # JavaScript evaluation engine
+│   │   ├── parser/              # Data format parsers
+│   │   ├── printer/             # Output formatters
+│   │   └── processor/           # Main processing logic
+│   ├── pkg/                     # Public packages
+│   │   └── file/                # File system operations
+│   └── js/                      # JavaScript modules and utilities
+│       ├── utils.js             # General utility functions
+│       ├── jq-compat.js        # jq compatibility layer
+│       └── README.md           # JavaScript modules documentation
+├── go.mod                       # Go module definition
+├── Makefile                     # Build automation
+└── README.md                    # This file
+```
+
+### Features
+
+- **Full JavaScript Runtime**: Powered by [goja](https://github.com/dop251/goja) for complete ECMAScript support
+- **Multiple Input Formats**: JSON, YAML, CSV, XML, HTML, plain text, .env files, directory listings
+- **Flexible Output**: JSON, table format, save to various file formats
+- **Built-in Utilities**: Extensive JavaScript utility library and jq compatibility layer
+- **High Performance**: Native Go binary with embedded JavaScript engine
+
+## Examples
 
 # Let's start
 
